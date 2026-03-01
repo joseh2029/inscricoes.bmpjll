@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inscrição Banda Marcial</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#f4f4f4;
+    padding:20px;
+}
+
+.container{
+    max-width:700px;
+    margin:auto;
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+h2{
+    margin-top:30px;
+    color:#333;
+}
+
+input, select{
+    width:100%;
+    padding:10px;
+    margin-top:5px;
+    margin-bottom:15px;
+    border-radius:5px;
+    border:1px solid #ccc;
+}
+
+button{
+    width:100%;
+    padding:15px;
+    background:#000;
+    color:white;
+    border:none;
+    border-radius:8px;
+    font-size:16px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#333;
+}
+
+.radio-group{
+    margin-bottom:15px;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<h1>Inscrição Banda Marcial</h1>
+
+<h2>Dados do Aluno(a)</h2>
+<input type="text" id="nome" placeholder="Nome completo" required>
+<input type="date" id="nascimento" required>
+<input type="number" id="idade" placeholder="Idade" required>
+<input type="text" id="serie" placeholder="Série/Ano" required>
+<input type="text" id="telefone" placeholder="Telefone (WhatsApp)" required>
+
+<h2>Dados do Responsável</h2>
+<input type="text" id="responsavel" placeholder="Nome do responsável" required>
+<input type="text" id="endereco" placeholder="Endereço completo" required>
+
+<h2>Preferência de Instrumento</h2>
+<select id="instrumento" required>
+<option value="">Selecione</option>
+<option>Bumbo</option>
+<option>Prato</option>
+<option>Lira</option>
+<option>Trompete</option>
+<option>Tuba</option>
+<option>Bombardino</option>
+<option>Trombone</option>
+<option>Pavilhão Cívico</option>
+<option>Estandarte/Cartel</option>
+</select>
+
+<h2>Disponibilidade</h2>
+<select id="contraturno" required>
+<option value="">Participa no contraturno?</option>
+<option>Sim</option>
+<option>Não</option>
+</select>
+
+<select id="apresentacoes" required>
+<option value="">Disponível para apresentações?</option>
+<option>Sim</option>
+<option>Não</option>
+</select>
+
+<h2>Informações Importantes</h2>
+<select id="saude" required>
+<option value="">Possui problema de saúde?</option>
+<option>Sim</option>
+<option>Não</option>
+</select>
+
+<select id="medicacao" required>
+<option value="">Usa medicação contínua?</option>
+<option>Sim</option>
+<option>Não</option>
+</select>
+
+<select id="restricao" required>
+<option value="">Possui restrição física?</option>
+<option>Sim</option>
+<option>Não</option>
+</select>
+
+<button onclick="enviar()">Enviar Inscrição</button>
+
+</div>
+
+<script>
+function enviar(){
+
+let nome = document.getElementById("nome").value;
+let nascimento = document.getElementById("nascimento").value;
+let idade = document.getElementById("idade").value;
+let serie = document.getElementById("serie").value;
+let telefone = document.getElementById("telefone").value;
+let responsavel = document.getElementById("responsavel").value;
+let endereco = document.getElementById("endereco").value;
+let instrumento = document.getElementById("instrumento").value;
+let contraturno = document.getElementById("contraturno").value;
+let apresentacoes = document.getElementById("apresentacoes").value;
+let saude = document.getElementById("saude").value;
+let medicacao = document.getElementById("medicacao").value;
+let restricao = document.getElementById("restricao").value;
+
+if(!nome || !nascimento || !idade || !serie || !telefone || !responsavel || !endereco || !instrumento || !contraturno || !apresentacoes || !saude || !medicacao || !restricao){
+    alert("Preencha todos os campos!");
+    return;
+}
+
+let mensagem = 
+`INSCRIÇÃO BANDA MARCIAL
+
+📌 Dados do Aluno
+Nome: ${nome}
+Nascimento: ${nascimento}
+Idade: ${idade}
+Série: ${serie}
+Telefone: ${telefone}
+
+📌 Responsável
+Nome: ${responsavel}
+Endereço: ${endereco}
+
+📌 Instrumento
+${instrumento}
+
+📌 Disponibilidade
+Contraturno: ${contraturno}
+Apresentações: ${apresentacoes}
+
+📌 Informações
+Problema de saúde: ${saude}
+Medicação: ${medicacao}
+Restrição física: ${restricao}`;
+
+let numero = "5583998338467"; // COLOQUE SEU NÚMERO AQUI
+
+let url = `https://wa.me/${numero}?text=${encodeURIComponent(mensagem)}`;
+
+window.open(url, "_blank");
+
+}
+</script>
+
+</body>
+</html>
